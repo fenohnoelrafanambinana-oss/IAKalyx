@@ -1,0 +1,212 @@
+/*==================================================
+  ANIMATION.CSS — DocTime
+  Centralise toutes les animations d'apparition pour :
+  client.css, client_1.css, client_2.css,
+  client_3.css et client_4.css
+==================================================*/
+
+:root {
+  --anim-ease: cubic-bezier(.16, 1, .3, 1);
+  --anim-pop: cubic-bezier(.34, 1.56, .64, 1);
+}
+
+/*=============== KEYFRAMES GÉNÉRIQUES ===============*/
+@keyframes dtFadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes dtFadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes dtFadeDown { from { opacity: 0; transform: translateY(-14px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes dtSlideRight { from { opacity: 0; transform: translateX(-22px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes dtSlideLeft { from { opacity: 0; transform: translateX(22px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes dtScaleIn { from { opacity: 0; transform: scale(.94); } to { opacity: 1; transform: scale(1); } }
+@keyframes dtModalPop { from { opacity: 0; transform: translateY(20px) scale(.96); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes dtSheetUp { from { opacity: 0; transform: translateY(42px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes dtDropdownIn { from { opacity: 0; transform: translateY(-8px) scale(.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes dtMsgIn { from { opacity: 0; transform: translateY(8px) scale(.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes dtBadgePop { from { opacity: 0; transform: scale(.5); } to { opacity: 1; transform: scale(1); } }
+@keyframes dtIconPop {
+  0% { opacity: 0; transform: translateY(8px) scale(.45); }
+  70% { opacity: 1; transform: translateY(-2px) scale(1.06); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/*=============== 1. CLIENT.CSS (LAYOUT, HEADER, SIDEBAR, PROFIL) ===============*/
+.header { animation: dtFadeDown .55s var(--anim-ease) backwards; }
+.header__logo, .brand { animation: dtFadeIn .6s .1s var(--anim-ease) backwards; }
+.header__toggle { animation: dtBadgePop .45s .15s var(--anim-pop) backwards; }
+
+.sidebar { animation: dtSlideRight .6s var(--anim-ease) backwards; }
+.sidebar__user { animation: dtFadeUp .5s .15s var(--anim-ease) backwards; }
+.sidebar__search-row { animation: dtFadeUp .45s .2s var(--anim-ease) backwards; }
+.sidebar__search-btn { animation: dtIconPop .48s var(--anim-pop) backwards; }
+.sidebar__search-btn:nth-child(1) { animation-delay: .22s; }
+.sidebar__search-btn:nth-child(2) { animation-delay: .29s; }
+.sidebar__search-icon { animation: dtBadgePop .38s var(--anim-pop) backwards; }
+.sidebar__search-btn:nth-child(1) .sidebar__search-icon { animation-delay: .26s; }
+.sidebar__search-btn:nth-child(2) .sidebar__search-icon { animation-delay: .33s; }
+.sidebar__title { animation: dtFadeIn .45s .2s var(--anim-ease) backwards; }
+.sidebar__link { animation: dtSlideRight .45s var(--anim-ease) backwards; }
+.sidebar__link:nth-child(1) { animation-delay: .12s; }
+.sidebar__link:nth-child(2) { animation-delay: .18s; }
+.sidebar__link:nth-child(3) { animation-delay: .24s; }
+.sidebar__link:nth-child(4) { animation-delay: .30s; }
+.sidebar__link:nth-child(5) { animation-delay: .36s; }
+.sidebar__link:nth-child(6) { animation-delay: .42s; }
+.sidebar__actions { animation: dtFadeUp .5s .35s var(--anim-ease) backwards; }
+
+.main { animation: dtFadeIn .45s var(--anim-ease) backwards; }
+
+/* Modale profil */
+.profile-modal__overlay { animation: dtFadeIn .25s ease forwards; }
+.profile-modal__card { animation: dtModalPop .35s var(--anim-ease) forwards; }
+.profile-modal__avatar-wrap { animation: dtBadgePop .45s .1s var(--anim-pop) backwards; }
+.profile-modal__top h3, .profile-modal__badge { animation: dtFadeUp .4s .14s var(--anim-ease) backwards; }
+.profile-modal__item { animation: dtFadeUp .4s var(--anim-ease) backwards; }
+.profile-modal__item:nth-child(1) { animation-delay: .12s; }
+.profile-modal__item:nth-child(2) { animation-delay: .17s; }
+.profile-modal__item:nth-child(3) { animation-delay: .22s; }
+.profile-modal__item:nth-child(4) { animation-delay: .27s; }
+.profile-modal__field { animation: dtFadeUp .35s var(--anim-ease) backwards; }
+.profile-modal__actions { animation: dtFadeUp .4s .25s var(--anim-ease) backwards; }
+
+/*=============== 2. CLIENT_1.CSS (ACTUALITÉ & RECHERCHE MÉDECINS) ===============*/
+.actualite__title { animation: dtFadeDown .5s var(--anim-ease) backwards; }
+.actualite__filter { animation: dtBadgePop .45s .12s var(--anim-pop) backwards; }
+.recherche { animation: dtFadeUp .5s .08s var(--anim-ease) backwards; }
+.recherche__count { animation: dtFadeIn .4s .15s var(--anim-ease) backwards; }
+
+.chip { animation: dtScaleIn .4s var(--anim-ease) backwards; }
+.chip:nth-child(1) { animation-delay: .08s; }
+.chip:nth-child(2) { animation-delay: .13s; }
+.chip:nth-child(3) { animation-delay: .18s; }
+.chip:nth-child(4) { animation-delay: .23s; }
+.chip:nth-child(5) { animation-delay: .28s; }
+
+.service__post { animation: dtFadeUp .5s var(--anim-ease) backwards; }
+.service__post:nth-child(1) { animation-delay: .06s; }
+.service__post:nth-child(2) { animation-delay: .12s; }
+.service__post:nth-child(3) { animation-delay: .18s; }
+.service__post:nth-child(4) { animation-delay: .24s; }
+.service__post:nth-child(5) { animation-delay: .30s; }
+.service__post:nth-child(n+6) { animation-delay: .35s; }
+
+.details__card { animation: dtSlideLeft .55s .12s var(--anim-ease) backwards; }
+.details__doctor .details__avatar { animation: dtBadgePop .5s .2s var(--anim-pop) backwards; }
+.details__infos > div { animation: dtFadeUp .4s var(--anim-ease) backwards; }
+.details__infos > div:nth-child(1) { animation-delay: .18s; }
+.details__infos > div:nth-child(2) { animation-delay: .24s; }
+.details__infos > div:nth-child(3) { animation-delay: .30s; }
+.details__infos > div:nth-child(4) { animation-delay: .36s; }
+.agenda__button { animation: dtFadeUp .45s .35s var(--anim-ease) backwards; }
+
+.recherche__vide { animation: dtScaleIn .45s var(--anim-ease) backwards; }
+.specialites__menu:not([hidden]) { transform-origin: top right; animation: dtDropdownIn .25s var(--anim-ease) forwards; }
+
+/* Lightbox photo */
+.photo-lightbox { animation: dtFadeIn .25s ease forwards; }
+.photo-lightbox__box { animation: dtModalPop .32s var(--anim-ease) forwards; }
+
+/*=============== 3. CLIENT_2.CSS (CALENDRIER, AGENDA & CHAT) ===============*/
+.calendar__card { animation: dtFadeUp .55s .05s var(--anim-ease) backwards; }
+.calendar__header { animation: dtFadeDown .45s .12s var(--anim-ease) backwards; }
+.calendar__navigation { animation: dtFadeIn .45s .18s var(--anim-ease) backwards; }
+.calendar__week { animation: dtFadeIn .45s .22s var(--anim-ease) backwards; }
+.calendar__day { animation: dtScaleIn .35s var(--anim-ease) backwards; }
+.calendar__legend { animation: dtFadeUp .45s .26s var(--anim-ease) backwards; }
+.calendar__hint { animation: dtFadeUp .45s .32s var(--anim-ease) backwards; }
+
+/* Modale Agenda */
+.agenda:not([hidden]) .agenda__overlay { animation: dtFadeIn .25s ease forwards; }
+.agenda:not([hidden]) .agenda__modal { animation: dtModalPop .32s var(--anim-ease) forwards; }
+.schedule__item { animation: dtFadeUp .35s var(--anim-ease) backwards; }
+.schedule__item:nth-child(1) { animation-delay: .04s; }
+.schedule__item:nth-child(2) { animation-delay: .08s; }
+.schedule__item:nth-child(3) { animation-delay: .12s; }
+.schedule__item:nth-child(4) { animation-delay: .16s; }
+.schedule__item:nth-child(5) { animation-delay: .20s; }
+.schedule__item:nth-child(6) { animation-delay: .24s; }
+.reservation__summary { animation: dtFadeUp .4s .2s var(--anim-ease) backwards; }
+
+/* Chat */
+.chat__card { animation: dtSlideLeft .55s .12s var(--anim-ease) backwards; }
+.chat__header { animation: dtFadeDown .45s .18s var(--anim-ease) backwards; }
+.message { animation: dtMsgIn .3s var(--anim-ease) backwards; }
+.chat__form { animation: dtFadeUp .45s .24s var(--anim-ease) backwards; }
+
+@media screen and (max-width: 600px) {
+  .agenda:not([hidden]) .agenda__modal { animation: dtSheetUp .32s var(--anim-ease) forwards; }
+}
+
+/*=============== 4. CLIENT_3.CSS (FORMULAIRE RÉSERVATION & NOTIF) ===============*/
+.form__card { animation: dtScaleIn .55s var(--anim-ease) backwards; }
+.form__col--info { animation: dtFadeUp .5s .1s var(--anim-ease) backwards; }
+.form__col--pay { animation: dtFadeUp .5s .18s var(--anim-ease) backwards; }
+.slot { animation: dtFadeUp .45s .15s var(--anim-ease) backwards; }
+.slot__avatar { animation: dtBadgePop .5s .22s var(--anim-pop) backwards; }
+.form__group { animation: dtFadeUp .4s var(--anim-ease) backwards; }
+.form__group:nth-child(1) { animation-delay: .14s; }
+.form__group:nth-child(2) { animation-delay: .19s; }
+.form__group:nth-child(3) { animation-delay: .24s; }
+.form__group:nth-child(4) { animation-delay: .29s; }
+.form__group:nth-child(5) { animation-delay: .34s; }
+.form__check { animation: dtFadeUp .4s .32s var(--anim-ease) backwards; }
+.form__actions { animation: dtFadeUp .45s .36s var(--anim-ease) backwards; }
+
+/* État vide & notification vidéo */
+.state__card { animation: dtModalPop .5s var(--anim-ease) backwards; }
+.state__icon { animation: dtBadgePop .5s .15s var(--anim-pop) backwards; }
+.qh-notif-backdrop.show { animation: dtFadeIn .25s ease forwards; }
+.notif.show { animation: dtModalPop .35s var(--anim-ease) forwards; }
+
+/*=============== 5. CLIENT_4.CSS (MES RENDEZ-VOUS, TOOLBAR & MODALE RDV) ===============*/
+.rdv-toolbar { animation: dtFadeDown .5s var(--anim-ease) backwards; }
+.rdv-month-menu:not([hidden]) { transform-origin: top center; animation: dtDropdownIn .25s var(--anim-ease) forwards; }
+.rdv-notif-dropdown:not([hidden]) { transform-origin: top right; animation: dtDropdownIn .25s var(--anim-ease) forwards; }
+.rdv-notif-badge { animation: dtBadgePop .4s .2s var(--anim-pop) backwards; }
+.rdv-notif-item { animation: dtFadeUp .3s var(--anim-ease) backwards; }
+
+.reservation__history { animation: dtFadeUp .55s .08s var(--anim-ease) backwards; }
+.reservation__pending { animation: dtFadeUp .55s .16s var(--anim-ease) backwards; }
+.reservation__header { animation: dtFadeIn .45s .18s var(--anim-ease) backwards; }
+
+.reservation__card { animation: dtFadeUp .45s var(--anim-ease) backwards; }
+.reservation__card:nth-child(1) { animation-delay: .10s; }
+.reservation__card:nth-child(2) { animation-delay: .16s; }
+.reservation__card:nth-child(3) { animation-delay: .22s; }
+.reservation__card:nth-child(4) { animation-delay: .28s; }
+.reservation__card:nth-child(n+5) { animation-delay: .34s; }
+.reservation__empty { animation: dtFadeIn .4s .15s var(--anim-ease) backwards; }
+
+/* Modale détails / modification RDV */
+.reservation-modal__backdrop { animation: dtFadeIn .25s ease forwards; }
+.reservation-modal { animation: dtModalPop .35s var(--anim-ease) forwards; }
+.rdv-modal__slot { animation: dtFadeUp .4s .1s var(--anim-ease) backwards; }
+.rdv-modal__field, .rdv-modal__value, .rdv-modal__motif-text { animation: dtFadeUp .4s .15s var(--anim-ease) backwards; }
+.rdv-modal__actions { animation: dtFadeUp .4s .22s var(--anim-ease) backwards; }
+/*=============== 6. KALYX WORKSPACE (CHAT & PANNEAU PDF) ===============*/
+.kalyx__chat { animation: dtFadeUp .5s .06s var(--anim-ease) backwards; }
+.kalyx__messages .msg:nth-child(1) { animation-delay: .10s; }
+.kalyx__messages .msg:nth-child(2) { animation-delay: .18s; }
+.kalyx__messages .msg:nth-child(3) { animation-delay: .26s; }
+.kalyx__messages .msg:nth-child(n+4) { animation-delay: .04s; }
+.msg__avatar { animation: dtBadgePop .42s var(--anim-pop) backwards; }
+.kalyx__composer { animation: dtFadeUp .45s .15s var(--anim-ease) backwards; }
+.composer__btn { animation: dtIconPop .42s .2s var(--anim-pop) backwards; }
+
+.kalyx__pdfs { animation: dtSlideLeft .5s .10s var(--anim-ease) backwards; }
+.pdfs__header { animation: dtFadeDown .42s .14s var(--anim-ease) backwards; }
+.pdfs__count { animation: dtBadgePop .4s .22s var(--anim-pop) backwards; }
+.pdf__item { animation: dtFadeUp .38s var(--anim-ease) backwards; }
+.pdf__item:nth-child(1) { animation-delay: .16s; }
+.pdf__item:nth-child(2) { animation-delay: .22s; }
+.pdf__item:nth-child(3) { animation-delay: .28s; }
+.pdf__item:nth-child(n+4) { animation-delay: .32s; }
+.pdfs__upload { animation: dtFadeUp .45s .26s var(--anim-ease) backwards; }
+
+/*=============== ACCESSIBILITÉ (MOUVEMENT RÉDUIT) ===============*/
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0s !important;
+    transition-duration: .001ms !important;
+  }
+}

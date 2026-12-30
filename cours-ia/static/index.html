@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <!--=============== ICONS ===============-->
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.2.0/remixicon.css">
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+   <!--=============== FONTS ===============-->
+   <link rel="preconnect" href="https://fonts.googleapis.com">
+   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+   <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,200..1000&family=Poppins:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+   <!--=============== CSS ===============-->
+   <link rel="stylesheet" href="Css/animation.css">
+   <link rel="stylesheet" href="Css/direct.css">
+   <title>Kalyx -- APK by Devil Mater</title>
+</head>
+<body>
+   <div id="app">
+      <!--=============== HEADER ===============-->
+      <header class="header" id="header">
+         <div class="header__container">
+            <a href="#chat" class="header__logo">
+               <div class="brand" id="chat-header-title">Résumer et explication sur la conception de l'IA</div>
+            </a>
+            <button type="button" class="header__toggle" id="header-toggle" aria-label="Ouvrir ou fermer le menu" aria-expanded="false" aria-controls="sidebar">
+               <i class="ri-menu-line"></i>
+            </button>
+         </div>
+      </header>
+
+      <!--=============== SIDEBAR ===============-->
+      <nav class="sidebar" id="sidebar" aria-label="Navigation principale">
+         <div class="sidebar__container">
+            <!--=============== USER ===============-->
+            <div class="sidebar__user" id="sidebar-user">
+               <div class="sidebar__img">
+                  <img src="Poto/Pic (5).jpg" alt="Photo de l'utilisateur">
+               </div>
+               <div class="sidebar__info">
+                  <h3>arianebolte@gmail.com</h3>
+                  <span>Kalyx -- Apk by Devil Mater</span>
+               </div>
+            </div>
+
+            <!-- 2 BOUTONS ALIGNÉS SUR LA MÊME LIGNE -->
+            <div class="sidebar__search-row" role="group" aria-label="Actions rapides">
+               <button type="button" class="sidebar__search-btn" id="btn-toggle-search" aria-label="Rechercher">
+                  <i class="ri-search-2-line sidebar__search-icon" aria-hidden="true"></i>
+               </button>
+               <button type="button" class="sidebar__search-btn" id="btn-new-chat" aria-label="Nouvelle discussion" title="Nouvelle discussion">
+                  <i class="ri-add-line sidebar__search-icon" aria-hidden="true"></i>
+               </button>
+            </div>
+
+            <!-- BARRE DE RECHERCHE DYNAMIQUE -->
+            <div class="sidebar__search-box" id="sidebar-search-box" hidden>
+               <input type="text" id="rechercher" class="sidebar__search-input" placeholder="Rechercher une discussion...">
+            </div>
+
+            <!--=============== MENU (GÉNÉRÉ PAR JS) ===============-->
+            <div class="sidebar__content" id="sidebar-chats">
+               <div>
+                  <h3 class="sidebar__title">EN COURS</h3>
+                  <div class="sidebar__list" id="list-current-chats"></div>
+               </div>
+
+               <div>
+                  <h3 class="sidebar__title">PASSÉ</h3>
+                  <div class="sidebar__list" id="list-past-chats"></div>
+               </div>
+            </div>
+
+            <!--=============== ACTIONS ===============-->
+            <div class="sidebar__actions">
+               <button type="button" class="sidebar__link" id="theme-toggle-btn" aria-label="Changer de thème">
+                  <i class="ri-moon-clear-fill sidebar__theme" id="theme-button"></i>
+                  <span>Thème</span>
+               </button>
+            </div>
+         </div>
+      </nav>
+
+      <!--=============== MAIN ===============-->
+      <main class="main container" id="main">
+         <section id="page-chat" class="page">
+            <div class="kalyx__workspace" id="presence-container">
+
+               <!--=============== PARTIE 1 : ZONE DE DISCUSSION ===============-->
+               <div class="kalyx__chat">
+                  <div class="kalyx__messages" id="chat-messages">
+                     <!-- Messages injectés dynamiquement par directs1.js -->
+                  </div>
+
+                  <!-- Barre de saisie en bas -->
+                  <form class="kalyx__composer" id="chat-form">
+                     <label for="pdf-upload" class="composer__btn composer__btn--add" title="Ajouter un PDF">
+                        <i class="ri-add-line"></i>
+                        <input type="file" id="pdf-upload" accept=".pdf" multiple hidden>
+                     </label>
+                     <textarea id="chat-input" class="composer__input" rows="1" placeholder="Écrire ce que vous voulez savoir sur ce PDF..."></textarea>
+                     <button type="submit" class="composer__btn composer__btn--send" aria-label="Envoyer">
+                        <i class="ri-arrow-right-line"></i>
+                     </button>
+                  </form>
+               </div>
+
+               <!--=============== PARTIE 2 : LISTE DES PDF UTILISÉS ===============-->
+               <aside class="kalyx__pdfs" id="pdf-panel" aria-label="Liste des PDF utilisés">
+                  <div class="pdfs__header">
+                     <h3>Liste des PDF utilisés</h3>
+                     <span class="pdfs__count" id="pdf-count">0</span>
+                  </div>
+
+                  <div class="pdfs__list" id="pdf-list">
+                     <!-- PDFs injectés dynamiquement par directs1.js -->
+                  </div>
+
+                  <label for="pdf-upload" class="pdfs__upload">
+                     <i class="ri-upload-cloud-2-line"></i>
+                     <span>Importer un PDF</span>
+                  </label>
+               </aside>
+
+            </div>
+         </section>
+      </main>
+
+      <!--=============== MAIN JS ===============-->
+      <script src="js/main.js"></script>
+      <script src="js/directs1.js"></script>
+   </div>
+</body>
+</html>
